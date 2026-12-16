@@ -1,0 +1,205 @@
+:root {
+  --night: #140a0b;
+  --wine: #2b1114;
+  --ivory: #fbf6ec;
+  --cream: #f3e8d4;
+  --marigold: #f5a00f;
+  --saffron: #e8730c;
+  --rose: #c2183f;
+  --leaf: #2f5d34;
+  --gold: #d6a64e;
+  --ink: #1f1415;
+  --muted: rgb(251 246 236 / 0.68);
+  --line: rgb(251 246 236 / 0.14);
+
+  --display: 'Fraunces Variable', Georgia, serif;
+  --body: 'Manrope Variable', system-ui, sans-serif;
+  --tamil: 'Noto Serif Tamil Variable', serif;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: clamp(20px, 4vw, 72px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background: var(--night);
+  color: var(--ivory);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font: 400 17px/1.55 var(--body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--marigold);
+  outline-offset: 3px;
+}
+
+[lang='ta'] {
+  font-family: var(--tamil);
+}
+
+section {
+  position: relative;
+  padding: clamp(80px, 12vh, 140px) var(--gutter);
+}
+
+/* Small label above every heading */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 12px/1 var(--body);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--marigold);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* Big headings. Letters soften and turn gold under the cursor (see Title.js) */
+.title {
+  font-family: var(--display);
+  font-weight: 560;
+  font-size: clamp(2.8rem, 7vw, 7.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  font-variation-settings: 'SOFT' 30;
+}
+
+/* room for tails like y and g, which the reveal mask would cut off */
+.title .word-mask {
+  padding: 0.1em 0.12em 0.2em 0;
+  margin: -0.1em -0.12em -0.2em 0;
+}
+
+.title em {
+  font-style: italic;
+  font-weight: 480;
+  color: var(--marigold);
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+}
+
+.title .char {
+  font-variation-settings: 'SOFT' calc(30 + var(--bloom, 0) * 70);
+  translate: 0 calc(var(--bloom, 0) * -0.06em);
+  color: color-mix(in oklab, var(--marigold) calc(var(--bloom, 0) * 100%), currentColor);
+  transition:
+    translate 0.6s var(--ease),
+    color 0.4s,
+    font-variation-settings 0.6s var(--ease);
+}
+
+.title em .char {
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  color: inherit;
+}
+
+/* Pill buttons with a round arrow */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 8px 8px 24px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  background: none;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s,
+    transform 0.5s var(--ease);
+}
+
+.btn span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--ivory);
+  color: var(--ink);
+  transition: transform 0.5s var(--ease);
+}
+
+.btn:hover span {
+  transform: rotate(-45deg);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-gold {
+  background: var(--marigold);
+  border-color: var(--marigold);
+  color: var(--ink);
+}
+
+.btn-gold span {
+  background: var(--ink);
+  color: var(--marigold);
+}
+
+.btn-gold:hover {
+  background: #ffb52e;
+}
+
+.btn-ghost:hover {
+  border-color: var(--ivory);
+}
+
+.btn-dark {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ivory);
+}
+
+.btn-dark span {
+  background: var(--marigold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,103 @@
+.footer {
+  position: relative;
+  padding: 150px 14px 14px;
+  overflow: hidden;
+  background: var(--night);
+}
+
+/* A string of marigolds hung across the top, like a doorway */
+.thoranam {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  border-top: 2px solid var(--gold);
+}
+
+.drop {
+  width: clamp(26px, 3.2vw, 40px);
+  transform-origin: top center;
+  animation: sway 3.4s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.45s);
+}
+
+@keyframes sway {
+  from {
+    rotate: -4deg;
+  }
+  to {
+    rotate: 4deg;
+  }
+}
+
+.footer-plate {
+  position: relative;
+  padding: clamp(60px, 9vw, 120px) clamp(24px, 5vw, 80px) 28px;
+  border-radius: 40px 40px 28px 28px;
+  background: var(--marigold);
+  color: var(--ink);
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.footer-title em {
+  color: var(--rose);
+}
+
+.footer-title .char {
+  color: color-mix(in oklab, var(--ivory) calc(var(--bloom, 0) * 100%), currentColor);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-top: clamp(60px, 8vw, 110px);
+  padding-top: 36px;
+  border-top: 1px solid rgb(31 20 21 / 0.2);
+}
+
+.footer-grid div {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.footer-grid h4 {
+  margin-bottom: 6px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.footer-grid a span {
+  display: block;
+}
+
+.footer-grid a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-base {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 60px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 899px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

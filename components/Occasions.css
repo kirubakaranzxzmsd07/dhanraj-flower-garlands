@@ -1,0 +1,136 @@
+.occasions {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.occasions .eyebrow {
+  color: var(--saffron);
+}
+
+.occasions .title {
+  margin-top: 20px;
+}
+
+.occasions .title em {
+  color: var(--rose);
+}
+
+.arches {
+  display: flex;
+  gap: 12px;
+  height: min(70svh, 640px);
+  margin-top: 56px;
+}
+
+.arch {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: 999px 999px 28px 28px;
+  /* kolam dots over the colour */
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.22) 1.4px, transparent 1.9px) 0 0 / 22px 22px,
+    var(--bg);
+  color: var(--ivory);
+  transition: flex 0.9s var(--ease);
+}
+
+.arch.is-open {
+  flex: 4.5;
+}
+
+.arch-tab {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.arch-tab span {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  translate: -50% 0;
+  rotate: 180deg;
+  writing-mode: vertical-rl;
+  font: 500 26px/1 var(--display);
+  white-space: nowrap;
+}
+
+.arch.is-open .arch-tab {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.arch-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16% clamp(24px, 3vw, 44px) 36px;
+  opacity: 0;
+  translate: 0 24px;
+  pointer-events: none;
+  transition:
+    opacity 0.3s,
+    translate 0.6s var(--ease);
+}
+
+.arch.is-open .arch-body {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+  transition-delay: 0.3s;
+}
+
+.arch-ta {
+  align-self: stretch;
+  margin-bottom: auto;
+  font: 800 11cqi/1.3 var(--tamil);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.arch-body h3 {
+  font: 500 clamp(32px, 3.4vw, 48px) / 1 var(--display);
+}
+
+.arch-body p {
+  max-width: 24rem;
+  color: rgb(251 246 236 / 0.85);
+}
+
+@media (max-width: 899px) {
+  .arches {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .arch {
+    flex: none;
+    height: 84px;
+    border-radius: 42px 42px 18px 18px;
+    transition: height 0.8s var(--ease);
+  }
+
+  .arch.is-open {
+    height: 400px;
+  }
+
+  .arch-tab span {
+    top: 50%;
+    bottom: auto;
+    translate: -50% -50%;
+    rotate: 0deg;
+    writing-mode: horizontal-tb;
+  }
+
+  .arch-ta {
+    font-size: 13cqi;
+  }
+}

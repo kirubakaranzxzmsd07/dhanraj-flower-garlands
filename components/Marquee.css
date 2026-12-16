@@ -1,0 +1,53 @@
+.marquee {
+  height: clamp(220px, 34vh, 320px);
+  padding: 0;
+  overflow: hidden;
+  background: linear-gradient(var(--night) 50%, var(--ivory) 50%);
+}
+
+.band {
+  position: absolute;
+  top: 50%;
+  left: -5%;
+  width: 110%;
+  padding: 16px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.band-gold {
+  z-index: 1;
+  rotate: -3.5deg;
+  translate: 0 -62%;
+  background: var(--marigold);
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.25);
+}
+
+.band-rose {
+  rotate: 3deg;
+  translate: 0 -38%;
+  background: var(--rose);
+  color: var(--ivory);
+}
+
+.band-track {
+  display: inline-flex;
+}
+
+.band span {
+  padding: 0 26px;
+  font: 500 clamp(26px, 3.6vw, 50px) / 1.2 var(--display);
+}
+
+.band-rose span {
+  font: 700 clamp(14px, 1.4vw, 18px) / 1 var(--body);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.band b {
+  margin-right: 8px;
+  font-weight: 700;
+  font-size: 0.8em;
+}
