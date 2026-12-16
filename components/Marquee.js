@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react'
 import { gsap, ScrollTrigger } from '@/lib/gsap'
+import { text } from '@/data/text'
+import { useLang } from './Lang'
 import './Marquee.css'
 
 const flowers = [
@@ -13,10 +15,10 @@ const flowers = [
   ['கனகாம்பரம்', 'Crossandra'],
   ['துளசி', 'Tulsi'],
 ]
-const uses = ['Weddings', 'Temples', 'Engagements', 'Functions', 'Festivals', 'Pooja']
-
 // Two ribbons across the seam. They run faster while you scroll.
 export default function Marquee() {
+  const { t } = useLang()
+  const uses = t(text.marquee.uses)
   const ref = useRef(null)
 
   useEffect(() => {
@@ -40,7 +42,7 @@ export default function Marquee() {
   }, [])
 
   return (
-    <section ref={ref} className="marquee" aria-label="Flowers we use">
+    <section ref={ref} className="marquee" aria-label={t(text.marquee.label)}>
       <div className="band band-rose" aria-hidden="true">
         <div className="band-track">
           {[...uses, ...uses, ...uses, ...uses].map((u, i) => (

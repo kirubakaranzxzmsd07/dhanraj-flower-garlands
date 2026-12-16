@@ -8,7 +8,7 @@
 }
 
 .occasions .title {
-  margin-top: 20px;
+  margin-top: 14px;
 }
 
 .occasions .title em {
@@ -17,9 +17,9 @@
 
 .arches {
   display: flex;
-  gap: 12px;
-  height: min(70svh, 640px);
-  margin-top: 56px;
+  gap: 10px;
+  height: min(60svh, 540px);
+  margin-top: 36px;
 }
 
 .arch {
@@ -51,12 +51,12 @@
 
 .arch-tab span {
   position: absolute;
-  bottom: 30px;
+  bottom: 26px;
   left: 50%;
   translate: -50% 0;
   rotate: 180deg;
   writing-mode: vertical-rl;
-  font: 500 26px/1 var(--display);
+  font: 500 21px/1 var(--display);
   white-space: nowrap;
 }
 
@@ -71,8 +71,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
-  padding: 16% clamp(24px, 3vw, 44px) 36px;
+  gap: 12px;
+  padding: 14% clamp(20px, 2.6vw, 36px) 28px;
   opacity: 0;
   translate: 0 24px;
   pointer-events: none;
@@ -91,17 +91,18 @@
 .arch-ta {
   align-self: stretch;
   margin-bottom: auto;
-  font: 800 11cqi/1.3 var(--tamil);
+  font: 800 10cqi/1.3 var(--tamil);
   text-align: center;
   white-space: nowrap;
 }
 
 .arch-body h3 {
-  font: 500 clamp(32px, 3.4vw, 48px) / 1 var(--display);
+  font: 500 clamp(26px, 2.6vw, 36px) / 1.05 var(--display);
 }
 
 .arch-body p {
-  max-width: 24rem;
+  max-width: 22rem;
+  font-size: 15px;
   color: rgb(251 246 236 / 0.85);
 }
 
@@ -113,13 +114,14 @@
 
   .arch {
     flex: none;
-    height: 84px;
-    border-radius: 42px 42px 18px 18px;
+    height: 68px;
+    border-radius: 34px 34px 16px 16px;
     transition: height 0.8s var(--ease);
   }
 
   .arch.is-open {
-    height: 400px;
+    flex: none;
+    height: 340px;
   }
 
   .arch-tab span {
@@ -131,6 +133,6 @@
   }
 
   .arch-ta {
-    font-size: 13cqi;
+    font-size: 12cqi;
   }
 }

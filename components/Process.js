@@ -2,19 +2,15 @@
 
 import { useEffect, useRef } from 'react'
 import { gsap } from '@/lib/gsap'
+import { text } from '@/data/text'
+import { useLang } from './Lang'
 import Logo from './Logo'
 import Title from './Title'
 import './Process.css'
 
-const steps = [
-  { title: 'Tell us your day', text: 'Share the occasion, the date and the colours you like. A photo of a garland you love helps too.' },
-  { title: 'We pick the flowers', text: 'Flowers for your order are chosen fresh, so the buds open at the right time.' },
-  { title: 'Tied by hand', text: 'Each flower is knotted onto the thread, band by band, the way it has always been done.' },
-  { title: 'Ready on time', text: 'Collect it from the shop, or ask us about delivery to your hall or temple.' },
-]
-
 // A gold thread runs down as you scroll and ties on each step like a flower
 export default function Process() {
+  const { t } = useLang()
   const ref = useRef(null)
 
   useEffect(() => {
@@ -37,17 +33,15 @@ export default function Process() {
   return (
     <section id="process" ref={ref} className="process">
       <header className="process-head">
-        <p className="eyebrow">04 — How we make it</p>
-        <Title>
-          From bud to <em>garland</em>
-        </Title>
+        <p className="eyebrow">{t(text.process.eyebrow)}</p>
+        <Title text={text.process.title} />
       </header>
 
       <div className="process-steps">
         <i className="process-thread" aria-hidden="true" />
         <ol>
-          {steps.map((s, i) => (
-            <li key={s.title} className="process-step">
+          {t(text.process.steps).map((s, i) => (
+            <li key={i} className="process-step">
               <Logo />
               <small>0{i + 1}</small>
               <h3>{s.title}</h3>

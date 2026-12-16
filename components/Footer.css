@@ -1,6 +1,6 @@
 .footer {
   position: relative;
-  padding: 150px 14px 14px;
+  padding: 130px 12px 12px;
   overflow: hidden;
   background: var(--night);
 }
@@ -8,7 +8,7 @@
 /* A string of marigolds hung across the top, like a doorway */
 .thoranam {
   position: absolute;
-  top: 40px;
+  top: 34px;
   left: 0;
   right: 0;
   display: flex;
@@ -17,7 +17,7 @@
 }
 
 .drop {
-  width: clamp(26px, 3.2vw, 40px);
+  width: clamp(22px, 2.8vw, 34px);
   transform-origin: top center;
   animation: sway 3.4s ease-in-out infinite alternate;
   animation-delay: calc(var(--i) * -0.45s);
@@ -34,49 +34,113 @@
 
 .footer-plate {
   position: relative;
-  padding: clamp(60px, 9vw, 120px) clamp(24px, 5vw, 80px) 28px;
-  border-radius: 40px 40px 28px 28px;
+  overflow: hidden;
+  padding: clamp(56px, 6vw, 88px) clamp(20px, 4.4vw, 64px) 22px;
+  border-radius: 32px 32px 24px 24px;
   background: var(--marigold);
   color: var(--ink);
 }
 
+.footer-wall {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
 .footer-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
+  display: grid;
+  grid-template-columns: 1fr minmax(240px, 330px);
+  gap: 32px clamp(32px, 5vw, 80px);
+  align-items: end;
+}
+
+.footer-thanks .eyebrow {
+  color: var(--rose);
+}
+
+.footer-title {
+  --hot: var(--ivory);
+  margin: 14px 0 16px;
 }
 
 .footer-title em {
   color: var(--rose);
 }
 
-.footer-title .char {
-  color: color-mix(in oklab, var(--ivory) calc(var(--bloom, 0) * 100%), currentColor);
+.footer-line {
+  max-width: 24rem;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.footer-sign {
+  margin: 16px 0 22px;
+  font: 400 16px/1.5 var(--display);
+}
+
+/* The photo stands in a temple doorway, with the gopuram rising behind */
+.footer-photo {
+  position: relative;
+  padding-top: 112px;
+}
+
+.footer-gopuram {
+  position: absolute;
+  bottom: 0;
+  left: -20%;
+  width: 140%;
+  height: auto;
+  color: rgb(43 17 20 / 0.5);
+  stroke-width: 1.4;
+}
+
+.footer-arch {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 5px solid var(--ivory);
+  border-radius: 999px 999px 20px 20px;
+  outline: 2px solid var(--wine);
+  outline-offset: 5px;
+  background: #f4f4f4;
+  box-shadow: 0 30px 60px rgb(43 17 20 / 0.35);
+}
+
+.footer-arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
-  margin-top: clamp(60px, 8vw, 110px);
-  padding-top: 36px;
+  gap: 24px;
+  margin-top: clamp(44px, 5vw, 72px);
+  padding-top: 28px;
   border-top: 1px solid rgb(31 20 21 / 0.2);
 }
 
 .footer-grid div {
   display: grid;
   align-content: start;
-  gap: 8px;
+  gap: 6px;
+  font-size: 15px;
   font-weight: 600;
 }
 
 .footer-grid h4 {
-  margin-bottom: 6px;
-  font-size: 13px;
+  margin-bottom: 4px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+:lang(ta) .footer-grid h4 {
+  font-size: 14px;
+  letter-spacing: 0;
 }
 
 .footer-grid a span {
@@ -90,14 +154,42 @@
 
 .footer-base {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  margin-top: 60px;
-  font-size: 14px;
+  gap: 8px 24px;
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid rgb(31 20 21 / 0.2);
+  font-size: 13px;
   font-weight: 600;
 }
 
+/* The maker's credit, bottom right */
+.footer-credit {
+  margin-left: auto;
+  letter-spacing: 0.06em;
+}
+
+.footer-credit b {
+  letter-spacing: 0.18em;
+}
+
 @media (max-width: 899px) {
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-photo {
+    justify-self: center;
+    width: min(100%, 270px);
+    padding-top: 140px;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-grid div {
+    font-size: 14px;
   }
 }

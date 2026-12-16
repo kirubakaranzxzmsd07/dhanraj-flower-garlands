@@ -4,20 +4,25 @@ import { useEffect, useRef, useState } from 'react'
 import { gsap } from '@/lib/gsap'
 import { garlands } from '@/data/garlands'
 import { whatsapp } from '@/data/site'
+import { text } from '@/data/text'
+import { useLang } from './Lang'
 import Title from './Title'
 import './Collection.css'
 
 // Pick a style and a colour, then turn the garland around in 3D
 export default function Collection() {
+  const { lang, t } = useLang()
   const [index, setIndex] = useState(0)
-  const [colour, setColour] = useState(Object.keys(garlands[0].colours)[0])
+  const [colour, setColour] = useState(0)
   const canvas = useRef(null)
   const wanted = useRef(null)
   const g = garlands[index]
+  const c = g.colours[colour]
+  const other = lang === 'ta' ? 'en' : 'ta'
 
   useEffect(() => {
-    wanted.current = g.pattern(g.colours[colour])
-  }, [g, colour])
+    wanted.current = g.pattern(c.hex)
+  }, [g, c])
 
   useEffect(() => {
     const el = canvas.current
@@ -90,60 +95,57 @@ export default function Collection() {
   return (
     <section id="garlands" className="collection">
       <header className="collection-head">
-        <p className="eyebrow">01 — Garlands</p>
-        <Title>
-          Choose your <em>maalai</em>
-        </Title>
+        <p className="eyebrow">{t(text.garlands.eyebrow)}</p>
+        <Title text={text.garlands.title} />
       </header>
 
-      <div className="collection-list" role="tablist" aria-label="Garland styles">
+      <div className="collection-list" role="tablist" aria-label={t(text.garlands.styles)}>
         {garlands.map((item, i) => (
           <button
             key={item.id}
             role="tab"
             aria-selected={i === index}
-            onClick={() => {
+            onClick={(e) => {
               setIndex(i)
-              setColour(Object.keys(item.colours)[0])
+              setColour(0)
+              // on phones the chips scroll sideways, so keep the picked one in view
+              e.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })
             }}
           >
             <small>0{i + 1}</small>
-            <strong>{item.name}</strong>
-            <span lang="ta">{item.tamil}</span>
+            <strong>{t(item.name)}</strong>
+            <span lang={other}>{item.name[other]}</span>
           </button>
         ))}
       </div>
 
       <div className="collection-stage">
         <span className="collection-ghost" lang="ta" aria-hidden="true">
-          {g.tamil.split(' ')[0]}
+          {g.word}
         </span>
-        <canvas ref={canvas} className="collection-canvas" aria-label={`${g.name} in 3D. Drag to turn it.`} />
-        <p className="collection-hint">Drag to turn</p>
+        <canvas ref={canvas} className="collection-canvas" aria-label={t(text.garlands.canvas)} />
+        <p className="collection-hint">{t(text.garlands.drag)}</p>
       </div>
 
       <div className="collection-panel" key={g.id}>
-        <h3>{g.name}</h3>
-        <p className="collection-line">{g.line}</p>
+        <h3>{t(g.name)}</h3>
+        <p className="collection-line">{t(g.line)}</p>
         <p className="collection-for">
-          <small>Good for</small>
-          {g.for}
+          <small>{t(text.garlands.goodFor)}</small>
+          {t(g.for)}
         </p>
         <div className="collection-colours">
-          <small>Colour · {colour}</small>
+          <small>
+            {t(text.garlands.colour)} · {t(c.name)}
+          </small>
           <div>
-            {Object.entries(g.colours).map(([name, hex]) => (
-              <button key={name} style={{ '--c': hex }} aria-label={name} aria-pressed={name === colour} onClick={() => setColour(name)} />
+            {g.colours.map((item, i) => (
+              <button key={item.hex} style={{ '--c': item.hex }} aria-label={t(item.name)} aria-pressed={i === colour} onClick={() => setColour(i)} />
             ))}
           </div>
         </div>
-        <a
-          className="btn btn-gold"
-          href={whatsapp(`Hi! I'd like the ${g.name} in ${colour.toLowerCase()}. Could you tell me the price?`)}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Ask for this one <span>→</span>
+        <a className="btn btn-gold" href={whatsapp(t(text.garlands.message)(t(g.name), t(c.name)))} target="_blank" rel="noreferrer">
+          {t(text.garlands.ask)} <span>→</span>
         </a>
       </div>
     </section>

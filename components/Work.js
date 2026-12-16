@@ -4,12 +4,15 @@ import { useEffect, useRef } from 'react'
 import { gsap } from '@/lib/gsap'
 import { site } from '@/data/site'
 import { work } from '@/data/work'
+import { text } from '@/data/text'
+import { useLang } from './Lang'
 import Title from './Title'
 import './Work.css'
 
 // Photos of your garlands. On laptops the row slides sideways as you scroll,
 // on phones you swipe it.
 export default function Work() {
+  const { t } = useLang()
   const section = useRef(null)
   const row = useRef(null)
 
@@ -37,16 +40,14 @@ export default function Work() {
     <section id="work" ref={section} className="work">
       <div ref={row} className="work-row">
         <header className="work-head">
-          <p className="eyebrow">02 — Our work</p>
-          <Title>
-            Fresh from <em>our table</em>
-          </Title>
+          <p className="eyebrow">{t(text.work.eyebrow)}</p>
+          <Title text={text.work.title} />
           <p>
-            Garlands we tied for weddings, temples and family functions. See more on{' '}
+            {t(text.work.before)}
             <a href={site.instagram} target="_blank" rel="noreferrer">
               Instagram
             </a>
-            .
+            {t(text.work.after)}
           </p>
         </header>
 
@@ -54,13 +55,13 @@ export default function Work() {
           {work.map((w, i) => (
             <figure key={w.src} className="work-card">
               <div className="work-photo">
-                <img src={w.src} alt={w.title} loading="lazy" />
+                <img src={w.src} alt={t(w.title)} loading="lazy" decoding="async" />
               </div>
               <figcaption>
                 <small>
-                  {String(i + 1).padStart(2, '0')} · {w.tag}
+                  {String(i + 1).padStart(2, '0')} · {t(w.tag)}
                 </small>
-                {w.title}
+                {t(w.title)}
               </figcaption>
             </figure>
           ))}

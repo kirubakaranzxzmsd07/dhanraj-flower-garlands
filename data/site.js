@@ -1,27 +1,35 @@
-// Your shop details. Change these and the whole site updates.
+// Your shop details. Text written as { ta: '...', en: '...' } has Tamil and English.
 export const site = {
-  name: 'Poomaalai',
-  tamil: 'பூமாலை',
-  tagline: 'Hand-tied flower garlands',
+  name: { ta: 'தன்ராஜ் பூமாலைகள்', en: 'Dhanraj Flower Garlands' },
+  short: { ta: 'தன்ராஜ்', en: 'Dhanraj' },
+  town: { ta: 'ஸ்ரீரங்கம்', en: 'Srirangam' },
   phone: '+91 00000 00000',
   whatsapp: '910000000000', // country code + number, no spaces or +
   instagram: 'https://www.instagram.com/',
-  address: ['Shop address, street name', 'Your city, Tamil Nadu'],
-  mapLink: 'https://maps.google.com',
-  hours: [
-    ['Mon – Sat', '6 am – 9 pm'],
-    ['Sunday', '6 am – 1 pm'],
-  ],
+  mapLink: 'https://maps.google.com/?q=Dhanraj+Flower+Garlands+Srirangam',
+  address: {
+    ta: ['கடை முகவரி, தெரு பெயர்', 'ஸ்ரீரங்கம், திருச்சி'],
+    en: ['Shop address, street name', 'Srirangam, Tiruchirappalli'],
+  },
+  hours: {
+    ta: [
+      ['திங்கள் – சனி', 'காலை 6 – இரவு 9'],
+      ['ஞாயிறு', 'காலை 6 – மதியம் 1'],
+    ],
+    en: [
+      ['Mon – Sat', '6 am – 9 pm'],
+      ['Sunday', '6 am – 1 pm'],
+    ],
+  },
 }
 
 // Menu links, in page order. Each id is a section on the page.
 export const links = [
-  { id: 'home', label: 'Home' },
-  { id: 'garlands', label: 'Garlands' },
-  { id: 'work', label: 'Our work' },
-  { id: 'occasions', label: 'Occasions' },
-  { id: 'process', label: 'How we make' },
-  { id: 'order', label: 'Order' },
+  { id: 'garlands', label: { ta: 'மாலைகள்', en: 'Garlands' } },
+  { id: 'work', label: { ta: 'படைப்புகள்', en: 'Our work' } },
+  { id: 'occasions', label: { ta: 'விழாக்கள்', en: 'Occasions' } },
+  { id: 'process', label: { ta: 'செய்முறை', en: 'How we make' } },
+  { id: 'order', label: { ta: 'ஆர்டர்', en: 'Order' } },
 ]
 
 // Opens WhatsApp with a message already typed

@@ -2,15 +2,18 @@
 
 import { useEffect, useRef } from 'react'
 import { gsap, ScrollTrigger } from '@/lib/gsap'
-import { site, whatsapp } from '@/data/site'
+import { whatsapp } from '@/data/site'
 import { garlands } from '@/data/garlands'
+import { text } from '@/data/text'
+import { useLang } from './Lang'
+import Gopuram from './Gopuram'
 import Title from './Title'
 import './Hero.css'
 
-const steps = ['The thread', 'Jasmine and roses, one by one', 'The gold tassel']
-
-// Scrolling ties the garland: flowers fly onto the thread one by one
+// Scrolling ties the garland: flowers fly onto the thread one by one,
+// in front of a temple gopuram
 export default function Hero() {
+  const { t } = useLang()
   const section = useRef(null)
   const canvas = useRef(null)
 
@@ -42,7 +45,7 @@ export default function Hero() {
     Promise.all([import('@/lib/stage'), import('@/lib/garland')]).then(([{ createStage }, { buildGarland, fallingPetals }]) => {
       if (!alive) return
       const wedding = garlands[0]
-      garland = buildGarland(wedding.pattern(wedding.colours.Red))
+      garland = buildGarland(wedding.pattern(wedding.colours[0].hex))
       const petals = fallingPetals()
       let shown = -1
 
@@ -82,31 +85,25 @@ export default function Hero() {
 
   return (
     <section id="home" ref={section} className="hero" data-step="0">
-      <span className="hero-tamil" lang="ta" aria-hidden="true">
-        மாலை
-      </span>
-      <canvas ref={canvas} className="hero-canvas" aria-label="A flower garland being tied" />
+      <Gopuram className="hero-gopuram" />
+      <canvas ref={canvas} className="hero-canvas" aria-label={t(text.hero.canvas)} />
 
       <div className="hero-copy">
-        <p className="eyebrow">
-          {site.name} · <span lang="ta">{site.tamil}</span>
-        </p>
-        <Title as="h1">
-          Tied by <em>hand.</em>
-        </Title>
-        <p className="hero-text">Wedding, temple and welcome garlands of jasmine, rose and marigold, made fresh for your day.</p>
+        <p className="eyebrow">{t(text.hero.eyebrow)}</p>
+        <Title as="h1" text={text.hero.title} />
+        <p className="hero-text">{t(text.hero.text)}</p>
         <div className="hero-actions">
           <a className="btn btn-gold" href="#garlands">
-            See garlands <span>↓</span>
+            {t(text.hero.see)} <span>↓</span>
           </a>
-          <a className="btn btn-ghost" href={whatsapp('Hi! I would like to order a garland.')} target="_blank" rel="noreferrer">
-            WhatsApp us <span>→</span>
+          <a className="btn btn-ghost" href={whatsapp(t(text.hero.hello))} target="_blank" rel="noreferrer">
+            {t(text.hero.chat)} <span>→</span>
           </a>
         </div>
       </div>
 
       <ol className="hero-steps">
-        {steps.map((s, i) => (
+        {t(text.hero.steps).map((s, i) => (
           <li key={s}>
             <small>0{i + 1}</small>
             {s}
@@ -115,9 +112,10 @@ export default function Hero() {
       </ol>
 
       <div className="hero-scroll">
-        <p>Scroll to tie the garland</p>
+        <p>{t(text.hero.scroll)}</p>
         <i />
       </div>
+      <i className="temple-wall hero-wall" aria-hidden="true" />
     </section>
   )
 }

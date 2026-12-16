@@ -1,38 +1,39 @@
 .order {
   display: grid;
   grid-template-columns: 1fr minmax(320px, 520px);
-  gap: clamp(40px, 6vw, 100px);
+  gap: clamp(32px, 5vw, 80px);
   align-items: center;
-  min-height: 100svh;
   background:
     radial-gradient(45% 50% at 85% 60%, rgb(245 160 15 / 0.12), transparent 70%),
+    var(--kolam),
     var(--wine);
 }
 
 .order .title {
-  margin: 20px 0 24px;
+  margin: 14px 0 18px;
 }
 
 .order-text {
-  max-width: 28rem;
+  max-width: 26rem;
   color: var(--muted);
 }
 
 .order-contact {
   display: grid;
-  gap: 18px;
-  margin-top: 44px;
+  gap: 12px;
+  margin-top: 30px;
 }
 
 .order-contact div {
   display: grid;
-  grid-template-columns: 70px 1fr;
-  padding-bottom: 18px;
+  grid-template-columns: minmax(70px, auto) 1fr;
+  gap: 0 16px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }
 
 .order-contact dt {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -52,18 +53,18 @@
 .order-form {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  padding: clamp(24px, 3vw, 40px);
+  gap: 14px;
+  padding: clamp(20px, 2.6vw, 32px);
   border: 1px solid rgb(214 166 78 / 0.35);
-  border-radius: 30px;
+  border-radius: 24px;
   background: rgb(20 10 11 / 0.55);
   backdrop-filter: blur(10px);
 }
 
 .order-form label {
   display: grid;
-  gap: 8px;
-  font-size: 13px;
+  gap: 6px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--muted);
 }
@@ -72,9 +73,9 @@
 .order-form select,
 .order-form textarea {
   width: 100%;
-  padding: 13px 16px;
+  padding: 11px 14px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   background: rgb(251 246 236 / 0.06);
   font-size: 16px;
   font-weight: 500;
@@ -100,7 +101,7 @@
 
 .order-form .btn {
   justify-self: start;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 @media (max-width: 899px) {

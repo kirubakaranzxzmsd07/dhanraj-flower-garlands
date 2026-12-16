@@ -12,9 +12,13 @@
   --muted: rgb(251 246 236 / 0.68);
   --line: rgb(251 246 236 / 0.14);
 
-  --display: 'Fraunces Variable', Georgia, serif;
-  --body: 'Manrope Variable', system-ui, sans-serif;
+  /* Tamil letters fall back to the Tamil fonts automatically */
+  --display: 'Fraunces Variable', 'Noto Serif Tamil Variable', Georgia, serif;
+  --body: 'Manrope Variable', 'Noto Sans Tamil Variable', system-ui, sans-serif;
   --tamil: 'Noto Serif Tamil Variable', serif;
+
+  /* pulli kolam: dots with interlocking loops */
+  --kolam: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23d6a64e' stroke-opacity='.16'%3E%3Ccircle r='39.6'/%3E%3Ccircle cx='56' r='39.6'/%3E%3Ccircle cy='56' r='39.6'/%3E%3Ccircle cx='56' cy='56' r='39.6'/%3E%3C/g%3E%3Cg fill='%23d6a64e' fill-opacity='.3'%3E%3Ccircle cx='28' cy='28' r='1.6'/%3E%3Ccircle r='1.6'/%3E%3Ccircle cx='56' r='1.6'/%3E%3Ccircle cy='56' r='1.6'/%3E%3Ccircle cx='56' cy='56' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --gutter: clamp(20px, 4vw, 72px);
@@ -34,9 +38,24 @@ html {
 }
 
 body {
-  font: 400 17px/1.55 var(--body);
+  font: 400 16px/1.6 var(--body);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+}
+
+:lang(ta) body {
+  line-height: 1.7;
+}
+
+/* No lonely last words */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 img,
@@ -69,15 +88,15 @@ textarea {
 
 section {
   position: relative;
-  padding: clamp(80px, 12vh, 140px) var(--gutter);
+  padding: clamp(56px, 9vh, 100px) var(--gutter);
 }
 
 /* Small label above every heading */
 .eyebrow {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font: 700 12px/1 var(--body);
+  gap: 10px;
+  font: 700 11px/1 var(--body);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--marigold);
@@ -85,17 +104,34 @@ section {
 
 .eyebrow::before {
   content: '';
-  width: 28px;
+  width: 22px;
   height: 1px;
   background: currentColor;
 }
 
+/* Wide letter spacing does not suit Tamil */
+html:lang(ta) :is(.eyebrow, small, dt, .hero-scroll, .collection-hint) {
+  letter-spacing: 0.02em;
+}
+
+html:lang(ta) .eyebrow {
+  font-size: 13px;
+}
+
+/* Red and white stripes, like a Tamil temple wall */
+.temple-wall {
+  display: block;
+  height: 12px;
+  background: repeating-linear-gradient(90deg, #a8231c 0 26px, #f3e2c6 26px 52px);
+}
+
 /* Big headings. Letters soften and turn gold under the cursor (see Title.js) */
 .title {
+  --hot: var(--marigold);
   font-family: var(--display);
   font-weight: 560;
-  font-size: clamp(2.8rem, 7vw, 7.4rem);
-  line-height: 0.95;
+  font-size: clamp(2.3rem, 5.4vw, 5.6rem);
+  line-height: 0.98;
   letter-spacing: -0.025em;
   font-variation-settings: 'SOFT' 30;
 }
@@ -113,10 +149,11 @@ section {
   font-variation-settings: 'SOFT' 100, 'WONK' 1;
 }
 
-.title .char {
+.title .char,
+:lang(ta) .title .word {
   font-variation-settings: 'SOFT' calc(30 + var(--bloom, 0) * 70);
   translate: 0 calc(var(--bloom, 0) * -0.06em);
-  color: color-mix(in oklab, var(--marigold) calc(var(--bloom, 0) * 100%), currentColor);
+  color: color-mix(in oklab, var(--hot) calc(var(--bloom, 0) * 100%), currentColor);
   transition:
     translate 0.6s var(--ease),
     color 0.4s,
@@ -128,16 +165,29 @@ section {
   color: inherit;
 }
 
+/* Tamil headings: bold, upright, with room for vowel signs above and below */
+:lang(ta) .title {
+  font-size: clamp(1.8rem, 3.4vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+:lang(ta) .title em {
+  font-style: normal;
+  font-weight: 700;
+}
+
 /* Pill buttons with a round arrow */
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  padding: 8px 8px 8px 24px;
+  gap: 12px;
+  padding: 6px 6px 6px 20px;
   border: 1px solid var(--line);
   border-radius: 999px;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 14px;
   cursor: pointer;
   background: none;
   transition:
@@ -150,8 +200,8 @@ section {
 .btn span {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: var(--ivory);
   color: var(--ink);

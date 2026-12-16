@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: minmax(230px, 290px) 1fr minmax(260px, 330px);
   grid-template-rows: auto 1fr;
-  gap: 24px 40px;
+  gap: 20px 32px;
   min-height: 100svh;
   background:
     radial-gradient(40% 45% at 50% 58%, rgb(194 24 63 / 0.2), transparent 70%),
@@ -14,7 +14,7 @@
 }
 
 .collection-head .title {
-  margin-top: 20px;
+  margin-top: 14px;
 }
 
 .collection-list {
@@ -26,7 +26,7 @@
   display: grid;
   grid-template-columns: 34px 1fr;
   gap: 2px 0;
-  padding: 16px 0;
+  padding: 12px 0;
   border: 0;
   border-bottom: 1px solid var(--line);
   background: none;
@@ -42,20 +42,20 @@
 }
 
 .collection-list small {
-  padding-top: 6px;
-  font-size: 11px;
+  padding-top: 5px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.15em;
   color: var(--marigold);
 }
 
 .collection-list strong {
-  font: 500 24px/1.15 var(--display);
+  font: 500 19px/1.2 var(--display);
 }
 
 .collection-list span {
   grid-column: 2;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--marigold);
 }
 
@@ -71,7 +71,7 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  font: 800 16cqi / 1 var(--tamil);
+  font: 800 11cqi / 1 var(--tamil);
   white-space: nowrap;
   color: rgb(245 160 15 / 0.08);
   pointer-events: none;
@@ -95,7 +95,7 @@
   bottom: 0;
   left: 50%;
   translate: -50% 0;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -105,7 +105,7 @@
 
 .collection-panel {
   display: grid;
-  gap: 18px;
+  gap: 14px;
   align-self: center;
   animation: rise 0.8s var(--ease);
 }
@@ -118,7 +118,7 @@
 }
 
 .collection-panel h3 {
-  font: 500 40px/1 var(--display);
+  font: 500 30px/1.05 var(--display);
 }
 
 .collection-line {
@@ -128,7 +128,7 @@
 .collection-panel small {
   display: block;
   margin-bottom: 4px;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -136,20 +136,20 @@
 }
 
 .collection-for {
-  padding: 14px 0;
+  padding: 12px 0;
   border-block: 1px solid var(--line);
   font-weight: 600;
 }
 
 .collection-colours div {
   display: flex;
-  gap: 10px;
-  margin-top: 8px;
+  gap: 8px;
+  margin-top: 6px;
 }
 
 .collection-colours button {
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   border: 2px solid transparent;
   border-radius: 50%;
   background: var(--c);
@@ -170,7 +170,7 @@
   .collection {
     grid-template-rows: auto minmax(0, 1fr);
     height: max(100svh, 680px);
-    padding-block: 104px 36px;
+    padding-block: 96px 28px;
   }
 
   .collection-stage {
@@ -185,7 +185,7 @@
 
   .collection-stage {
     order: 1;
-    min-height: 62svh;
+    min-height: 56svh;
   }
 
   .collection-list {
@@ -201,7 +201,7 @@
   .collection-list button {
     flex: none;
     grid-template-columns: auto;
-    padding: 12px 18px;
+    padding: 10px 16px;
     border: 1px solid var(--line);
     border-radius: 999px;
   }
@@ -216,7 +216,7 @@
   }
 
   .collection-list strong {
-    font-size: 18px;
+    font-size: 16px;
   }
 
   .collection-panel {

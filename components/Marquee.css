@@ -1,5 +1,5 @@
 .marquee {
-  height: clamp(220px, 34vh, 320px);
+  height: clamp(170px, 26vh, 240px);
   padding: 0;
   overflow: hidden;
   background: linear-gradient(var(--night) 50%, var(--ivory) 50%);
@@ -10,7 +10,7 @@
   top: 50%;
   left: -5%;
   width: 110%;
-  padding: 16px 0;
+  padding: 12px 0;
   overflow: hidden;
   white-space: nowrap;
 }
@@ -36,12 +36,12 @@
 }
 
 .band span {
-  padding: 0 26px;
-  font: 500 clamp(26px, 3.6vw, 50px) / 1.2 var(--display);
+  padding: 0 22px;
+  font: 500 clamp(20px, 2.8vw, 38px) / 1.2 var(--display);
 }
 
 .band-rose span {
-  font: 700 clamp(14px, 1.4vw, 18px) / 1 var(--body);
+  font: 700 clamp(12px, 1.2vw, 15px) / 1 var(--body);
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }

@@ -1,3 +1,4 @@
+import { LangProvider } from '@/components/Lang'
 import SmoothScroll from '@/components/SmoothScroll'
 import Header from '@/components/Header'
 import Hero from '@/components/Hero'
@@ -11,7 +12,7 @@ import Footer from '@/components/Footer'
 
 export default function Home() {
   return (
-    <>
+    <LangProvider>
       <SmoothScroll />
       <Header />
       <main>
@@ -24,6 +25,6 @@ export default function Home() {
         <Order />
       </main>
       <Footer />
-    </>
+    </LangProvider>
   )
 }

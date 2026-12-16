@@ -1,9 +1,9 @@
 .header {
   position: fixed;
   z-index: 50;
-  top: 14px;
+  top: 12px;
   left: 50%;
-  width: min(1180px, calc(100% - 28px));
+  width: min(1240px, calc(100% - 28px));
   translate: -50% 0;
   transition: translate 0.6s var(--ease);
 }
@@ -15,11 +15,11 @@
 .header-bar {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 8px 8px 8px 20px;
+  gap: 12px;
+  padding: 6px 6px 6px 12px;
   border: 1px solid rgb(214 166 78 / 0.45);
   border-radius: 999px;
-  background: rgb(251 246 236 / 0.9);
+  background: rgb(251 246 236 / 0.92);
   backdrop-filter: blur(14px);
   color: var(--ink);
   box-shadow: 0 10px 40px rgb(0 0 0 / 0.25);
@@ -29,13 +29,36 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font: 600 22px/1 var(--display);
-  letter-spacing: -0.02em;
+  flex: none;
+}
+
+.header-logo span {
+  display: grid;
+  line-height: 1;
+}
+
+.header-logo b {
+  font: 600 18px/1.05 var(--display);
+  letter-spacing: -0.01em;
+}
+
+.header-logo small {
+  margin-top: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--saffron);
+}
+
+:lang(ta) .header-logo small {
+  font-size: 10px;
+  letter-spacing: 0;
 }
 
 .logo {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
 }
 
 .header-logo .logo {
@@ -43,7 +66,7 @@
 }
 
 .header-logo:hover .logo {
-  rotate: 90deg;
+  rotate: 30deg;
 }
 
 .header-nav {
@@ -54,9 +77,10 @@
 
 .header-nav a {
   position: relative;
-  padding: 10px 16px;
+  padding: 8px 13px;
   font-weight: 600;
-  font-size: 15px;
+  font-size: 14px;
+  white-space: nowrap;
   transition: color 0.3s;
 }
 
@@ -75,6 +99,36 @@
     width 0.6s var(--ease);
 }
 
+/* தமிழ் | EN switch */
+.header-lang {
+  display: flex;
+  flex: none;
+  padding: 3px;
+  border: 1px solid rgb(31 20 21 / 0.15);
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+}
+
+.header-lang span {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.header-lang .on {
+  background: var(--rose);
+  color: var(--ivory);
+}
+
+.header-cta {
+  flex: none;
+}
+
 .header-menu {
   display: none;
 }
@@ -83,22 +137,62 @@
   display: none;
 }
 
-@media (max-width: 1000px) {
+/* Round WhatsApp button for phones */
+.wa-float {
+  position: fixed;
+  z-index: 40;
+  right: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 10px 12px;
+  border-radius: 999px;
+  background: var(--marigold);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  opacity: 0;
+  translate: 0 20px;
+  pointer-events: none;
+  transition:
+    opacity 0.4s,
+    translate 0.5s var(--ease);
+}
+
+.wa-float svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.wa-float.is-on {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+
+@media (max-width: 1140px) {
+  .wa-float {
+    display: flex;
+  }
+
   .header-nav,
   .header-cta {
     display: none;
   }
 
-  .header-bar {
-    justify-content: space-between;
+  .header-lang {
+    margin-left: auto;
   }
 
   .header-menu {
     display: grid;
     gap: 6px;
     place-content: center;
-    width: 46px;
-    height: 46px;
+    width: 40px;
+    height: 40px;
     border: 0;
     border-radius: 50%;
     background: var(--ink);
@@ -134,9 +228,9 @@
     display: flex;
     align-items: baseline;
     gap: 14px;
-    padding: 12px 0;
+    padding: 10px 0;
     border-bottom: 1px solid rgb(31 20 21 / 0.1);
-    font: 500 30px/1.1 var(--display);
+    font: 500 24px/1.25 var(--display);
   }
 
   .header-panel a:last-child {
@@ -146,5 +240,16 @@
   .header-panel small {
     font: 700 12px var(--body);
     color: var(--saffron);
+  }
+}
+
+@media (max-width: 420px) {
+  .header-logo small {
+    display: none;
+  }
+
+  .logo {
+    width: 30px;
+    height: 30px;
   }
 }
