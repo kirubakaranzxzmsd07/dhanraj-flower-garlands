@@ -86,9 +86,8 @@ export default function Header() {
         </div>
 
         <nav className="header-panel" aria-label="Mobile" hidden={!open}>
-          {links.map((l, i) => (
+          {links.map((l) => (
             <a key={l.id} href={`#${l.id}`} onClick={() => setOpen(false)}>
-              <small>0{i + 1}</small>
               {t(l.label)}
             </a>
           ))}

@@ -225,9 +225,7 @@
   }
 
   .header-panel a {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
+    display: block;
     padding: 10px 0;
     border-bottom: 1px solid rgb(31 20 21 / 0.1);
     font: 500 24px/1.25 var(--display);
@@ -237,10 +235,6 @@
     border: 0;
   }
 
-  .header-panel small {
-    font: 700 12px var(--body);
-    color: var(--saffron);
-  }
 }
 
 @media (max-width: 420px) {

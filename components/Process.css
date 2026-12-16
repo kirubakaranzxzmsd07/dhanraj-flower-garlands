@@ -67,14 +67,8 @@
   left: -18px;
 }
 
-.process-step small {
-  font: 700 12px var(--body);
-  letter-spacing: 0.2em;
-  color: var(--marigold);
-}
-
 .process-step h3 {
-  margin: 8px 0 10px;
+  margin: 0 0 10px;
   font: 500 clamp(24px, 2.5vw, 34px) / 1.1 var(--display);
 }
 

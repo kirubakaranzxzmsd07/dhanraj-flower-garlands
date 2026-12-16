@@ -37,9 +37,10 @@
 
 .hero-copy {
   position: absolute;
+  top: 50%;
   left: var(--gutter);
-  bottom: clamp(64px, 11vh, 120px);
-  width: min(40rem, 52%);
+  width: min(46rem, 54%);
+  translate: 0 calc(-50% + 16px); /* centred in the space below the header */
 }
 
 .hero h1 {
@@ -75,20 +76,12 @@
 }
 
 .hero-steps li {
-  display: grid;
-  gap: 4px;
   padding-left: 14px;
   border-left: 1px solid var(--line);
   opacity: 0.35;
   transition:
     opacity 0.5s,
     border-color 0.5s;
-}
-
-.hero-steps small {
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  color: var(--marigold);
 }
 
 .hero[data-step='0'] li:nth-child(1),
@@ -156,9 +149,11 @@
   }
 
   .hero-copy {
+    top: auto;
     right: var(--gutter);
     bottom: 56px;
     width: auto;
+    translate: none;
   }
 
   .hero h1 {

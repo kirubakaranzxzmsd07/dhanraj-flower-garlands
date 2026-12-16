@@ -44,7 +44,7 @@ export default function Hero() {
 
     Promise.all([import('@/lib/stage'), import('@/lib/garland')]).then(([{ createStage }, { buildGarland, fallingPetals }]) => {
       if (!alive) return
-      const wedding = garlands[0]
+      const wedding = garlands.find((g) => g.id === 'wedding')
       garland = buildGarland(wedding.pattern(wedding.colours[0].hex))
       const petals = fallingPetals()
       let shown = -1
@@ -103,11 +103,8 @@ export default function Hero() {
       </div>
 
       <ol className="hero-steps">
-        {t(text.hero.steps).map((s, i) => (
-          <li key={s}>
-            <small>0{i + 1}</small>
-            {s}
-          </li>
+        {t(text.hero.steps).map((s) => (
+          <li key={s}>{s}</li>
         ))}
       </ol>
 

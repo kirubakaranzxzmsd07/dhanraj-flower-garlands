@@ -58,9 +58,7 @@ export default function Work() {
                 <img src={w.src} alt={t(w.title)} loading="lazy" decoding="async" />
               </div>
               <figcaption>
-                <small>
-                  {String(i + 1).padStart(2, '0')} · {t(w.tag)}
-                </small>
+                <small>{t(w.tag)}</small>
                 {t(w.title)}
               </figcaption>
             </figure>

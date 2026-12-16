@@ -43,7 +43,6 @@ export default function Process() {
           {t(text.process.steps).map((s, i) => (
             <li key={i} className="process-step">
               <Logo />
-              <small>0{i + 1}</small>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
             </li>

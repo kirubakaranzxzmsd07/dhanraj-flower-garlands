@@ -9,6 +9,7 @@ import Title from './Title'
 import './Occasions.css'
 
 // Five arches, like a temple doorway. The open one grows and tells you more.
+// A mouse opens them by pointing; on phones you tap.
 export default function Occasions() {
   const { t } = useLang()
   const [open, setOpen] = useState(0)
@@ -22,7 +23,7 @@ export default function Occasions() {
 
       <div className="arches">
         {occasions.map((o, i) => (
-          <article key={o.word} className={`arch ${open === i ? 'is-open' : ''}`} style={{ '--bg': o.colour }} onMouseEnter={() => setOpen(i)}>
+          <article key={o.word} className={`arch ${open === i ? 'is-open' : ''}`} style={{ '--bg': o.colour, '--len': o.word.length }} onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(i)}>
             <button className="arch-tab" onClick={() => setOpen(i)} aria-expanded={open === i}>
               <span>{t(o.name)}</span>
             </button>

@@ -35,7 +35,7 @@
 .footer-plate {
   position: relative;
   overflow: hidden;
-  padding: clamp(56px, 6vw, 88px) clamp(20px, 4.4vw, 64px) 22px;
+  padding: clamp(44px, 4.4vw, 64px) clamp(20px, 4.4vw, 64px) 22px;
   border-radius: 32px 32px 24px 24px;
   background: var(--marigold);
   color: var(--ink);
@@ -50,18 +50,24 @@
 
 .footer-top {
   display: grid;
-  grid-template-columns: 1fr minmax(240px, 330px);
+  grid-template-columns: 1fr minmax(220px, 280px);
   gap: 32px clamp(32px, 5vw, 80px);
-  align-items: end;
+  align-items: center;
 }
 
 .footer-thanks .eyebrow {
   color: var(--rose);
 }
 
+/* The thank-you is the last word on the page, so it is a little larger */
 .footer-title {
   --hot: var(--ivory);
   margin: 14px 0 16px;
+  font-size: clamp(2.6rem, 6vw, 6.4rem);
+}
+
+:lang(ta) .footer-title {
+  font-size: clamp(2.1rem, 4.2vw, 4.4rem);
 }
 
 .footer-title em {
@@ -82,14 +88,14 @@
 /* The photo stands in a temple doorway, with the gopuram rising behind */
 .footer-photo {
   position: relative;
-  padding-top: 112px;
+  padding-top: 72px;
 }
 
 .footer-gopuram {
   position: absolute;
   bottom: 0;
-  left: -20%;
-  width: 140%;
+  left: -12.5%;
+  width: 125%;
   height: auto;
   color: rgb(43 17 20 / 0.5);
   stroke-width: 1.4;
@@ -182,7 +188,7 @@
   .footer-photo {
     justify-self: center;
     width: min(100%, 270px);
-    padding-top: 140px;
+    padding-top: 96px;
   }
 
   .footer-grid {

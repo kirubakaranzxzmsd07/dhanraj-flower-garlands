@@ -112,7 +112,6 @@ export default function Collection() {
               e.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })
             }}
           >
-            <small>0{i + 1}</small>
             <strong>{t(item.name)}</strong>
             <span lang={other}>{item.name[other]}</span>
           </button>
@@ -124,7 +123,6 @@ export default function Collection() {
           {g.word}
         </span>
         <canvas ref={canvas} className="collection-canvas" aria-label={t(text.garlands.canvas)} />
-        <p className="collection-hint">{t(text.garlands.drag)}</p>
       </div>
 
       <div className="collection-panel" key={g.id}>

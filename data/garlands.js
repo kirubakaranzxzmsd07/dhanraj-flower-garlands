@@ -8,6 +8,23 @@ const colour = (ta, en, hex) => ({ name: { ta, en }, hex })
 
 export const garlands = [
   {
+    id: 'rose',
+    word: 'ரோஜா',
+    name: { ta: 'ரோஜா மாலை', en: 'Rose Maalai' },
+    line: {
+      ta: 'இரண்டு நிற ரோஜாக்கள், இடையிடையே பச்சை இலைகள்.',
+      en: 'Roses in two colours, with fresh green leaves between the bands.',
+    },
+    for: { ta: 'வரவேற்பு, பிறந்தநாள், கௌரவம்', en: 'Receptions, birthdays, honours' },
+    colours: [
+      colour('இளஞ்சிவப்பு', 'Pink', '#f29ab0'),
+      colour('சிவப்பு', 'Red', '#c2183f'),
+      colour('மஞ்சள்', 'Yellow', '#ffc94a'),
+      colour('இளம் ஆரஞ்சு', 'Peach', '#ffb08a'),
+    ],
+    pattern: (c) => [['rose', c, 4], ['leaf', LEAF, 1], ['rose', '#fff3ea', 4], ['leaf', LEAF, 1]],
+  },
+  {
     id: 'wedding',
     word: 'மணமாலை',
     name: { ta: 'கல்யாண மாலை', en: 'Wedding Maalai' },
@@ -54,23 +71,6 @@ export const garlands = [
     for: { ta: 'நிச்சயதார்த்தம், பூஜை, பரிசு', en: 'Engagements, pooja, gifts' },
     colours: [colour('சிவப்பு', 'Red', '#c2183f'), colour('இளஞ்சிவப்பு', 'Pink', '#e0567a'), colour('ஆரஞ்சு', 'Orange', '#f06a00')],
     pattern: (c) => [['jasmine', JASMINE, 12], ['rose', c, 1]],
-  },
-  {
-    id: 'rose',
-    word: 'ரோஜா',
-    name: { ta: 'ரோஜா மாலை', en: 'Rose Maalai' },
-    line: {
-      ta: 'இரண்டு நிற ரோஜாக்கள், இடையிடையே பச்சை இலைகள்.',
-      en: 'Roses in two colours, with fresh green leaves between the bands.',
-    },
-    for: { ta: 'வரவேற்பு, பிறந்தநாள், கௌரவம்', en: 'Receptions, birthdays, honours' },
-    colours: [
-      colour('இளஞ்சிவப்பு', 'Pink', '#f29ab0'),
-      colour('சிவப்பு', 'Red', '#c2183f'),
-      colour('மஞ்சள்', 'Yellow', '#ffc94a'),
-      colour('இளம் ஆரஞ்சு', 'Peach', '#ffb08a'),
-    ],
-    pattern: (c) => [['rose', c, 4], ['leaf', LEAF, 1], ['rose', '#fff3ea', 4], ['leaf', LEAF, 1]],
   },
   {
     id: 'welcome',

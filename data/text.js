@@ -27,14 +27,13 @@ export const text = {
   },
 
   garlands: {
-    eyebrow: { ta: '01 — மாலைகள்', en: '01 — Garlands' },
+    eyebrow: { ta: 'மாலைகள்', en: 'Garlands' },
     title: { ta: ['உங்களுக்கான', 'மாலை'], en: ['Choose your', 'maalai'] },
     styles: { ta: 'மாலை வகைகள்', en: 'Garland styles' },
     goodFor: { ta: 'ஏற்றது', en: 'Good for' },
     colour: { ta: 'நிறம்', en: 'Colour' },
     ask: { ta: 'விலை கேளுங்கள்', en: 'Ask the price' },
-    drag: { ta: 'சுழற்ற இழுக்கவும்', en: 'Drag to turn' },
-    canvas: { ta: '3D மாலை. சுழற்ற இழுக்கவும்.', en: 'The garland in 3D. Drag to turn it.' },
+    canvas: { ta: '3D மாலை', en: 'The garland in 3D' },
     message: {
       ta: (name, colour) => `வணக்கம்! எனக்கு ${name} (${colour}) வேண்டும். விலையும் நேரமும் சொல்லுங்கள்.`,
       en: (name, colour) => `Hi! I'd like the ${name} in ${colour.toLowerCase()}. Could you share the price and timing?`,
@@ -50,7 +49,7 @@ export const text = {
   },
 
   work: {
-    eyebrow: { ta: '02 — எங்கள் படைப்புகள்', en: '02 — Our work' },
+    eyebrow: { ta: 'எங்கள் படைப்புகள்', en: 'Our work' },
     title: { ta: ['எங்கள்', 'கைவண்ணம்'], en: ['Fresh from', 'our table'] },
     before: {
       ta: 'திருமணம், கோயில், குடும்ப விழாக்களுக்கு நாங்கள் கட்டிய மாலைகள். மேலும் படங்கள் எங்கள் ',
@@ -60,7 +59,7 @@ export const text = {
   },
 
   occasions: {
-    eyebrow: { ta: '03 — விழாக்கள்', en: '03 — Occasions' },
+    eyebrow: { ta: 'விழாக்கள்', en: 'Occasions' },
     title: { ta: ['ஒவ்வொரு', 'நல்ல நாளுக்கும்'], en: ['For every', 'occasion'] },
     plan: { ta: 'திட்டமிடுவோம்', en: 'Plan with us' },
     message: {
@@ -70,7 +69,7 @@ export const text = {
   },
 
   process: {
-    eyebrow: { ta: '04 — செய்முறை', en: '04 — How we make it' },
+    eyebrow: { ta: 'செய்முறை', en: 'How we make it' },
     title: { ta: ['மொட்டு முதல்', 'மாலை வரை'], en: ['From bud to', 'garland'] },
     steps: {
       ta: [
@@ -89,7 +88,7 @@ export const text = {
   },
 
   order: {
-    eyebrow: { ta: '05 — ஆர்டர்', en: '05 — Order' },
+    eyebrow: { ta: 'ஆர்டர்', en: 'Order' },
     title: { ta: ['உங்களுக்காகக்', 'கட்டுவோம்'], en: ["Let's make", 'yours'] },
     text: {
       ta: 'விவரங்களை நிரப்புங்கள் — உங்கள் செய்தியுடன் வாட்ஸ்அப் திறக்கும். விலையும் நேரமும் நாங்கள் சொல்வோம்.',
