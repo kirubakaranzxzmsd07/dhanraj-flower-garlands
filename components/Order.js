@@ -37,7 +37,7 @@ export default function Order() {
             <dt>{t(o.shop)}</dt>
             <dd>
               <a href={site.mapLink} target="_blank" rel="noreferrer">
-                {t(site.address).join(', ')}
+                {t(site.address)}
               </a>
             </dd>
           </div>

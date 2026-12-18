@@ -12,7 +12,7 @@ export const text = {
     eyebrow: { ta: 'தன்ராஜ் பூமாலைகள் · ஸ்ரீரங்கம்', en: 'Dhanraj Flower Garlands · Srirangam' },
     title: { ta: ['கையால் கட்டிய', 'பூமாலை'], en: ['Tied by', 'hand.'] },
     text: {
-      ta: 'திருமணம் முதல் கோயில் விழா வரை — மல்லிகை, ரோஜா, செண்டுமல்லி மாலைகளை உங்கள் நாளுக்காகப் புதிதாகக் கட்டித் தருகிறோம்.',
+      ta: 'திருமணம் முதல் கோவில் விழா வரை — மல்லிகை, ரோஜா, செண்டுமல்லி மாலைகளை உங்கள் நாளுக்காகப் புதிதாகக் கட்டித் தருகிறோம்.',
       en: 'From weddings to temple days — jasmine, rose and marigold garlands, tied fresh in Srirangam for your day.',
     },
     see: { ta: 'மாலைகளைப் பாருங்கள்', en: 'See garlands' },
@@ -43,7 +43,7 @@ export const text = {
   marquee: {
     label: { ta: 'நாங்கள் பயன்படுத்தும் பூக்கள்', en: 'Flowers we use' },
     uses: {
-      ta: ['திருமணம்', 'கோயில்', 'நிச்சயதார்த்தம்', 'வரவேற்பு', 'திருவிழா', 'பூஜை'],
+      ta: ['திருமணம்', 'கோவில்', 'நிச்சயதார்த்தம்', 'வரவேற்பு', 'திருவிழா', 'பூஜை'],
       en: ['Weddings', 'Temples', 'Engagements', 'Welcomes', 'Festivals', 'Pooja'],
     },
   },
@@ -52,7 +52,7 @@ export const text = {
     eyebrow: { ta: 'எங்கள் படைப்புகள்', en: 'Our work' },
     title: { ta: ['எங்கள்', 'கைவண்ணம்'], en: ['Fresh from', 'our table'] },
     before: {
-      ta: 'திருமணம், கோயில், குடும்ப விழாக்களுக்கு நாங்கள் கட்டிய மாலைகள். மேலும் படங்கள் எங்கள் ',
+      ta: 'திருமணம், கோவில், குடும்ப விழாக்களுக்கு நாங்கள் கட்டிய மாலைகள். மேலும் படங்கள் எங்கள் ',
       en: 'Garlands we tied for weddings, temples and family functions. See more on ',
     },
     after: { ta: ' பக்கத்தில்.', en: '.' },
@@ -76,7 +76,7 @@ export const text = {
         { title: 'உங்கள் நிகழ்வைச் சொல்லுங்கள்', text: 'தேதி, நிறம், மாலை வகையைப் பகிருங்கள். பிடித்த மாலையின் படம் இருந்தால் அனுப்பலாம்.' },
         { title: 'பூக்களைத் தேர்ந்தெடுக்கிறோம்', text: 'உங்கள் ஆர்டருக்கான பூக்களைப் புதிதாகத் தேர்ந்தெடுக்கிறோம். மொட்டுகள் சரியான நேரத்தில் மலரும்.' },
         { title: 'கையால் கட்டுகிறோம்', text: 'ஒவ்வொரு பூவையும் நூலில் பட்டை பட்டையாக, பாரம்பரிய முறையில் கையால் கட்டுகிறோம்.' },
-        { title: 'சரியான நேரத்தில் தயார்', text: 'கடைக்கு வந்து பெற்றுக்கொள்ளலாம், அல்லது மண்டபம், கோயிலுக்கு டெலிவரி பற்றிக் கேளுங்கள்.' },
+        { title: 'சரியான நேரத்தில் தயார்', text: 'கடைக்கு வந்து பெற்றுக்கொள்ளலாம், அல்லது மண்டபம், கோவிலுக்கு டெலிவரி பற்றிக் கேளுங்கள்.' },
       ],
       en: [
         { title: 'Tell us the occasion', text: 'Share the date, colours and style you have in mind. A photo of a garland you love helps too.' },
@@ -124,5 +124,41 @@ export const text = {
     shop: { ta: 'கடை', en: 'Shop' },
     open: { ta: 'நேரம்', en: 'Open' },
     contact: { ta: 'தொடர்புக்கு', en: 'Say hello' },
+    admin: { ta: 'நிர்வாகி', en: 'Admin' },
+  },
+
+  // The owner's page at /admin
+  admin: {
+    login: { ta: 'நிர்வாகி உள்நுழைவு', en: 'Admin sign in' },
+    email: { ta: 'மின்னஞ்சல்', en: 'Email' },
+    password: { ta: 'கடவுச்சொல்', en: 'Password' },
+    signIn: { ta: 'உள்நுழை', en: 'Sign in' },
+    wrong: { ta: 'மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு.', en: 'Wrong email or password.' },
+    signOut: { ta: 'வெளியேறு', en: 'Sign out' },
+    setup: { ta: 'Supabase இன்னும் இணைக்கப்படவில்லை. README-ஐப் பாருங்கள்.', en: 'Supabase is not connected yet. See the README.' },
+    title: { ta: 'எங்கள் படைப்புகள்', en: 'Our work' },
+    note: {
+      ta: 'இங்கே சேர்க்கும் படங்கள் இணையதளத்தின் "எங்கள் படைப்புகள்" பகுதியில், புதியது முதலில் வரும். ஆங்கிலப் பெயர் காலியாக இருந்தால் தமிழ்ப் பெயரே காட்டப்படும்.',
+      en: 'Photos you add here show in "Our work" on the site, newest first. If the English title is empty, the Tamil title is shown.',
+    },
+    empty: {
+      ta: 'இன்னும் படம் இல்லை, அதனால் இணையதளத்தில் மாதிரிப் படங்கள் தெரிகின்றன.',
+      en: 'No photos yet, so the site shows the sample pictures.',
+    },
+    choose: { ta: '+ புதிய படம்', en: '+ New photo' },
+    change: { ta: 'படத்தை மாற்று', en: 'Change photo' },
+    // the title boxes; hint is an example
+    boxes: [
+      { name: 'title_ta', label: { ta: 'பெயர் · தமிழ்', en: 'Title · Tamil' }, hint: 'ரோஜா மல்லிகை மாலை' },
+      { name: 'title_en', label: { ta: 'பெயர் · ஆங்கிலம்', en: 'Title · English' }, hint: 'Rose and jasmine garland' },
+    ],
+    // picked from the occasions in data/garlands.js
+    category: { ta: 'விழா வகை', en: 'Category' },
+    save: { ta: 'சேமி', en: 'Save' },
+    saving: { ta: 'சேமிக்கிறது…', en: 'Saving…' },
+    saved: { ta: 'சேமிக்கப்பட்டது ✓', en: 'Saved ✓' },
+    remove: { ta: 'நீக்கு', en: 'Delete' },
+    sure: { ta: 'இந்தப் படத்தை நீக்கவா?', en: 'Delete this photo?' },
+    failed: { ta: 'முடியவில்லை, மீண்டும் முயலுங்கள்', en: 'That did not work, please try again' },
   },
 }

@@ -9,7 +9,7 @@ import './globals.css'
 export const metadata = {
   title: 'தன்ராஜ் பூமாலைகள் · Dhanraj Flower Garlands, Srirangam',
   description:
-    'ஸ்ரீரங்கத்தில் கையால் கட்டும் திருமண, கோயில், வரவேற்பு மாலைகள். Hand-tied wedding, temple and welcome garlands in Srirangam. Order on WhatsApp.',
+    'ஸ்ரீரங்கத்தில் கையால் கட்டும் திருமண, கோவில், வரவேற்பு மாலைகள். Hand-tied wedding, temple and welcome garlands in Srirangam. Order on WhatsApp.',
 }
 
 export const viewport = { themeColor: '#140a0b' }

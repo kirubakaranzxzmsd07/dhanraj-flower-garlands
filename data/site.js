@@ -3,14 +3,11 @@ export const site = {
   name: { ta: 'தன்ராஜ் பூமாலைகள்', en: 'Dhanraj Flower Garlands' },
   short: { ta: 'தன்ராஜ்', en: 'Dhanraj' },
   town: { ta: 'ஸ்ரீரங்கம்', en: 'Srirangam' },
-  phone: '+91 00000 00000',
-  whatsapp: '910000000000', // country code + number, no spaces or +
+  phone: '+91 63823 15741',
+  whatsapp: '916382315741', // country code + number, no spaces or +
   instagram: 'https://www.instagram.com/',
-  mapLink: 'https://maps.google.com/?q=Dhanraj+Flower+Garlands+Srirangam',
-  address: {
-    ta: ['கடை முகவரி, தெரு பெயர்', 'ஸ்ரீரங்கம், திருச்சி'],
-    en: ['Shop address, street name', 'Srirangam, Tiruchirappalli'],
-  },
+  mapLink: 'https://maps.google.com/?q=Srirangam,+Trichy',
+  address: { ta: 'ஸ்ரீரங்கம், திருச்சி', en: 'Srirangam, Trichy' },
   hours: {
     ta: [
       ['திங்கள் – சனி', 'காலை 6 – இரவு 9'],

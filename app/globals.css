@@ -110,7 +110,7 @@ section {
 }
 
 /* Wide letter spacing does not suit Tamil */
-html:lang(ta) :is(.eyebrow, small, dt, .hero-scroll, .collection-hint) {
+html:lang(ta) :is(.eyebrow, small, dt, .hero-scroll) {
   letter-spacing: 0.02em;
 }
 

@@ -44,19 +44,19 @@ export const garlands = [
       ta: 'பெருமாளுக்கு உகந்த துளசி மாலை, சிறிய ரோஜா முடிச்சுகளுடன்.',
       en: 'Fresh tulsi, dear to Perumal, with small rose knots.',
     },
-    for: { ta: 'பெருமாள் கோயில், ஏகாதசி', en: 'Perumal temple, Ekadasi' },
+    for: { ta: 'பெருமாள் கோவில், ஏகாதசி', en: 'Perumal temple, Ekadasi' },
     colours: [colour('சிவப்பு', 'Red', '#c2183f'), colour('இளஞ்சிவப்பு', 'Pink', '#e0567a'), colour('மஞ்சள்', 'Yellow', '#ffc21a')],
     pattern: (c) => [['tulsi', '#3f6f2e', 9], ['rose', c, 1]],
   },
   {
     id: 'temple',
-    word: 'கோயில்',
+    word: 'கோவில்',
     name: { ta: 'சாமி மாலை', en: 'Temple Maalai' },
     line: {
       ta: 'இரு நிறச் செண்டுமல்லியுடன் சிவப்பு ரோஜா. பளிச்சென்ற நிறம், சீக்கிரம் வாடாது.',
       en: 'Two shades of marigold with a touch of red rose. Bright, full and slow to wilt.',
     },
-    for: { ta: 'கோயில், பூஜை, விழாக்கள்', en: 'Temples, pooja, festivals' },
+    for: { ta: 'கோவில், பூஜை, விழாக்கள்', en: 'Temples, pooja, festivals' },
     colours: [colour('ஆரஞ்சு', 'Orange', '#f06a00'), colour('காவி', 'Saffron', '#e04e00'), colour('மஞ்சள்', 'Yellow', '#ffc21a')],
     pattern: (c) => [['marigold', c, 3], ['marigold', '#ffad0d', 3], ['rose', '#b3123a', 1]],
   },
@@ -101,9 +101,9 @@ export const occasions = [
     line: { ta: 'மோதிரம் மாற்றும் விழாவுக்கு, மென்மையான நிறங்களில் லேசான மாலைகள்.', en: 'Lighter garlands in soft colours for the ring ceremony.' },
   },
   {
-    word: 'கோயில்',
+    word: 'கோவில்',
     colour: '#e8730c',
-    name: { ta: 'கோயில் & பூஜை', en: 'Temple & pooja' },
+    name: { ta: 'கோவில் & பூஜை', en: 'Temple & pooja' },
     line: { ta: 'பெருமாள் சேவைக்கும், வீட்டுப் பூஜைக்கும், சிறப்பு நாட்களுக்கும் மாலைகள்.', en: 'Garlands for Perumal, for pooja at home and for special days.' },
   },
   {
@@ -116,6 +116,6 @@ export const occasions = [
     word: 'திருவிழா',
     colour: '#b98a2e',
     name: { ta: 'திருவிழா', en: 'Festival' },
-    line: { ta: 'வைகுண்ட ஏகாதசி போன்ற விழா நாட்களுக்கு, வீட்டிலும் கோயிலிலும்.', en: 'For festival days like Vaikunta Ekadasi, at home and at the temple.' },
+    line: { ta: 'வைகுண்ட ஏகாதசி போன்ற விழா நாட்களுக்கு, வீட்டிலும் கோவிலிலும்.', en: 'For festival days like Vaikunta Ekadasi, at home and at the temple.' },
   },
 ]

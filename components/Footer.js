@@ -75,9 +75,7 @@ export default function Footer() {
           <div>
             <h4>{t(f.shop)}</h4>
             <a href={site.mapLink} target="_blank" rel="noreferrer">
-              {t(site.address).map((line) => (
-                <span key={line}>{line}</span>
-              ))}
+              {t(site.address)}
             </a>
           </div>
           <div>
@@ -103,8 +101,17 @@ export default function Footer() {
           <span>
             © {t(site.name)}, {t(site.town)}
           </span>
-          <span className="footer-credit" lang="en">
-            Created by <b>VYDRAN</b>
+          <span className="footer-maker">
+            <span className="footer-credit" lang="en">
+              Created by <b>VYDRAN</b>
+            </span>
+            {/* a small lock that opens the owner's admin page */}
+            <a className="footer-admin" href="/admin/" aria-label={t(text.footer.admin)} title={t(text.footer.admin)}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+              </svg>
+            </a>
           </span>
         </p>
       </div>

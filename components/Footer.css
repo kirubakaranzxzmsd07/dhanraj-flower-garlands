@@ -149,10 +149,6 @@
   letter-spacing: 0;
 }
 
-.footer-grid a span {
-  display: block;
-}
-
 .footer-grid a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -161,6 +157,7 @@
 .footer-base {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 8px 24px;
   margin-top: 40px;
@@ -170,14 +167,50 @@
   font-weight: 600;
 }
 
-/* The maker's credit, bottom right */
-.footer-credit {
+/* The maker's credit and the admin lock, bottom right */
+.footer-maker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin-left: auto;
+}
+
+/* a dark badge, so the credit stands out */
+.footer-credit {
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--night);
+  color: var(--ivory);
   letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
 .footer-credit b {
+  margin-right: -0.18em;
   letter-spacing: 0.18em;
+  color: var(--marigold);
+}
+
+.footer-admin {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--night);
+  color: var(--ivory);
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.footer-admin:hover {
+  background: var(--ivory);
+  color: var(--night);
+}
+
+.footer-admin svg {
+  width: 14px;
 }
 
 @media (max-width: 899px) {
