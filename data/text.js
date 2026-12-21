@@ -43,8 +43,8 @@ export const text = {
   marquee: {
     label: { ta: 'நாங்கள் பயன்படுத்தும் பூக்கள்', en: 'Flowers we use' },
     uses: {
-      ta: ['திருமணம்', 'கோவில்', 'நிச்சயதார்த்தம்', 'வரவேற்பு', 'திருவிழா', 'பூஜை'],
-      en: ['Weddings', 'Temples', 'Engagements', 'Welcomes', 'Festivals', 'Pooja'],
+      ta: ['திருமணம்', 'கோவில்', 'நிச்சயதார்த்தம்', 'வரவேற்பு', 'திருவிழா', 'பூஜை', 'மலர் அலங்காரம்'],
+      en: ['Weddings', 'Temples', 'Engagements', 'Welcomes', 'Festivals', 'Pooja', 'Flower decoration'],
     },
   },
 

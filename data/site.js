@@ -3,6 +3,7 @@ export const site = {
   name: { ta: 'தன்ராஜ் பூமாலைகள்', en: 'Dhanraj Flower Garlands' },
   short: { ta: 'தன்ராஜ்', en: 'Dhanraj' },
   town: { ta: 'ஸ்ரீரங்கம்', en: 'Srirangam' },
+  url: 'https://dhanraj-flower-garlands.vercel.app', // the live site (change it if you buy a domain)
   phone: '+91 98654 23079',
   whatsapp: '919865423079', // country code + number, no spaces or +
   instagram: 'https://www.instagram.com/',

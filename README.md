@@ -46,6 +46,15 @@ If you host on Vercel or Netlify, add the same two lines there as environment va
 
 A free Supabase project pauses after a week with no activity. If the photos stop showing, open the project in Supabase and press **Resume**.
 
+## Show up on Google
+
+The page tells search engines the shop's names, phone and place (`app/layout.js`), and the build makes `robots.txt` and `sitemap.xml`. The live address is `url` in `data/site.js`.
+
+1. In [Google Search Console](https://search.google.com/search-console), add `https://dhanraj-flower-garlands.vercel.app` as a **URL prefix** property and pick **HTML file**. Put the file it gives you in `public/`, push, then press **Verify**.
+2. **Sitemaps**: submit `sitemap.xml`. Then paste the site address in the top search bar and press **Request indexing**.
+3. Make a free [Google Business Profile](https://www.google.com/business/) for the shop (category Florist, Srirangam) with the website and phone. This puts the shop on Google Maps.
+4. For Bing and Yahoo: sign in to [Bing Webmaster Tools](https://www.bing.com/webmasters) and import the site from Search Console.
+
 ## Put it online
 
 ```bash
